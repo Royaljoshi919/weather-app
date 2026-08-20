@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main application container -->
+    <main class="weather-app-container">
+        
+        <header>
+            <h1>Weather Dashboard</h1>
+        </header>
+
+        <!-- SEARCH SECTION: Triggers DOM Events (11, 12) and API Fetch (15) -->
+        <section class="search-section">
+            <form id="weather-form">
+                <input 
+                    type="text" 
+                    id="city-input" 
+                    placeholder="Enter city name..." 
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" id="search-btn">Search</button>
+            </form>
+        </section>
+
+        <!-- ERROR HANDLING UI: Displayed via JS try/catch blocks (17) -->
+        <div id="error-message" class="hidden">
+            <!-- JS will inject error text here (e.g., "City not found") -->
+        </div>
+
+        <!-- LOADING STATE: Demonstrates Event Loop and Async handling (21, 14) -->
+        <div id="loading-spinner" class="hidden">
+            <p>Loading weather data...</p>
+        </div>
+
+        <!-- CURRENT WEATHER SECTION: Populated via Object Destructuring (8, 6) -->
+        <section id="current-weather" class="hidden">
+            <h2 id="city-name">--</h2>
+            <div class="weather-details">
+                <img id="weather-icon" src="" alt="Weather Icon">
+                <p class="temperature"><span id="temp">--</span>°C</p>
+                <p id="description">--</p>
+                <p>Humidity: <span id="humidity">--</span>%</p>
+            </div>
+            <!-- Background Animated Clouds -->
+<div class="clouds-container">
+    <div class="cloud cloud1">☁️</div>
+    <div class="cloud cloud2">☁️</div>
+    <div class="cloud cloud3">☁️</div>
+    <div class="cloud cloud4">☁️</div>
+</div>
+<!-- Live Clock Container -->
+<div class="live-clock-container">
+    <span id="live-clock">00:00:00 AM</span>
+</div>
+        </section>
+
+        <!-- FORECAST SECTION: Populated using Arrays and map/filter (5, 7) -->
+        <section id="forecast-section" class="hidden">
+            <h3>5-Day Forecast</h3>
+            <div id="forecast-container" class="forecast-grid">
+                <!-- JS will map() over the API array and inject forecast cards here -->
+            </div>
+        </section>
+
+        <!-- SEARCH HISTORY: Managed via Local Storage (22) -->
+        <section class="history-section">
+            <h3>Recent Searches</h3>
+            <ul id="search-history-list">
+                <!-- JS will dynamically create list items from localStorage array -->
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- ES MODULE ENTRY POINT: Links to app.js using type="module" (18) -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

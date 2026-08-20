@@ -1,0 +1,269 @@
+/* --- CSS Variables for consistent theming --- */
+:root {
+    --primary-color: #ff7e5f;
+    --primary-hover: #ff7e5f;
+    --bg-color: #feb47b;
+    --card-bg: #ffffff;
+    --text-main: #333333;
+    --text-muted: #a50b0b;
+    --error-color: #d9534f;
+    --border-radius: 8px;
+}
+
+/* --- Global Reset & Typography --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    padding: 2rem;
+}
+
+/* --- Main Layout --- */
+.weather-app-container {
+    background-color: var(--card-bg);
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(201, 200, 204, 0.1);
+}
+
+header h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* --- Search Section --- */
+.search-section {
+    margin-bottom: 2rem;
+}
+
+#weather-form {
+    display: flex;
+    gap: 10px;
+}
+
+#city-input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #ff7e5f;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+}
+
+#search-btn {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#search-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+/* --- Weather Display Sections --- */
+#current-weather, #forecast-section {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background-color: var(--bg-color);
+    border-radius: var(--border-radius);
+}
+
+.weather-details .temperature {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.weather-details img {
+    width: 80px;
+    height: 80px;
+}
+
+/* --- Forecast Grid --- */
+.forecast-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 1rem;
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.forecast-card {
+    background-color: var(--card-bg);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    min-width: 100px;
+    box-shadow: 0 2px 4px rgba(93, 35, 126, 0.05);
+    text-align: center;
+}
+
+/* --- Search History --- */
+.history-section h3 {
+    margin-bottom: 1rem;
+}
+
+#search-history-list {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#search-history-list li {
+    background-color: #ff7e5f;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s;
+}
+
+#search-history-list li:hover {
+    background-color: #994e2b;
+}
+
+/* --- Utility Classes (Crucial for JS DOM Manipulation) --- */
+.hidden {
+    display: none !important;
+}
+
+#error-message {
+    color: var(--error-color);
+    text-align: center;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+#loading-spinner {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-style: italic;
+    color: var(--text-muted);
+}
+/* --- Background Moving Clouds --- */
+body {
+    position: relative;
+    overflow-x: hidden; /* Horizonally scrollbars ko hatane ke liye */
+}
+
+.clouds-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none; /* App click ke bich mein disturbing na ho */
+    z-index: -1; /* Text aur UI ke piche dikhne ke liye */
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    font-size: 6rem; /* Badal ka size */
+    opacity: 0.35;    /* Thoda transparent taaki text saaf dikhe */
+    user-select: none;
+    animation: moveCloud linear infinite;
+}
+
+/* Alag-alag Badal ki Position aur Speed */
+.cloud1 {
+    top: 5%;
+    animation-duration: 25s;
+    animation-delay: 0s;
+}
+
+.cloud2 {
+    top: 25%;
+    font-size: 9rem;
+    opacity: 0.25;
+    animation-duration: 35s;
+    animation-delay: -12s; /* Pehle se aadha rasta cover karke shuru ho */
+}
+
+.cloud3 {
+    top: 55%;
+    font-size: 5rem;
+    opacity: 0.3;
+    animation-duration: 20s;
+    animation-delay: -5s;
+}
+
+.cloud4 {
+    top: 75%;
+    font-size: 8rem;
+    opacity: 0.2;
+    animation-duration: 40s;
+    animation-delay: -20s;
+}
+
+/* Continuous Horizontal Movement Animation */
+@keyframes moveCloud {
+    0% {
+        transform: translateX(-200px);
+    }
+    100% {
+        transform: translateX(100vw);
+    }
+}
+
+/* Current Weather Card Styling */
+#current-weather {
+    text-align: center;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    
+    /* Background Gradient Color Change */
+   background: linear-gradient(135deg, #ff7e5f, #feb47b);
+    
+    /* Text Color */
+    color: #ffffff; 
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Specific text headings aur details ka color */
+#current-weather h2,
+#current-weather .temperature,
+#current-weather p {
+    color: #ffffff;
+}
+
+/* --- Small Live Clock --- */
+.live-clock-container {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+/* --- Small Live Clock --- */
+.live-clock-container {
+    text-align: center;
+    margin-top: 90px; 
+    margin-bottom: 1.5rem;
+}
+
+#live-clock {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #000000; /* Time text ka color BLACK kar diya */
+    background-color: var(--bg-color);
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid #e0e0e0;
+    letter-spacing: 1px;
+}
